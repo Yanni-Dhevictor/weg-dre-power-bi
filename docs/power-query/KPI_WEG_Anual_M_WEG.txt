@@ -1,0 +1,9 @@
+﻿let
+
+ Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("PY+5FcQwCER7UexgOAW1+Ln/NhaB10o0XJ/hvheDeV3LnDaplsJFEf1znpgoRYGjNFxFTpEMConp19zUwsC5nquhUpmNBPkeGA1U8qwjt9gDNSFGA8pBVoiBbnqhHB/07AuDgGSgPA5EG9qlhnpZdjlNTK4umOVakwP1/KBWmUQ9ec/m6ZGusJenF1pHaxzJypn+dwq1gabZep4f", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Ano = _t, EBITDA = _t, #"Margem EBITDA" = _t, ROIC = _t, CAPEX = _t, #"Receita de Mercado Interno" = _t, #"Receita de Mercado Externo" = _t, #"Participação Mercado Interno#(cr)#(lf)" = _t, #"Participação Mercado Externo" = _t]),
+
+ #"Definir Tipos KPI WEG Anual" = Table.TransformColumnTypes(Fonte,{{"Ano", Int64.Type}, {"EBITDA", Int64.Type}, {"Margem EBITDA", type number}, {"ROIC", type number}, {"CAPEX", Int64.Type}, {"Receita de Mercado Interno", Int64.Type}, {"Receita de Mercado Externo", Int64.Type}, {"Participação Mercado Interno#(cr)#(lf)", type number}, {"Participação Mercado Externo", type number}})
+
+in
+
+ #"Definir Tipos KPI WEG Anual"

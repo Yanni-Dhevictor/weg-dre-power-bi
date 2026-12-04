@@ -1,0 +1,29 @@
+﻿let
+
+ Fonte = Folder.Files("<CAMINHO_LOCAL>/data/input-powerbi"),
+
+ #"Ignorar Arquivos Ocultos" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+
+ #"Transformar Arquivos CSV" = Table.AddColumn(#"Ignorar Arquivos Ocultos", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+
+ #"Renomear Arquivo de Origem" = Table.RenameColumns(#"Transformar Arquivos CSV", {"Name", "Nome da Origem"}),
+
+ #"Manter Arquivo e Conteúdo" = Table.SelectColumns(#"Renomear Arquivo de Origem", {"Nome da Origem", "Transformar Arquivo"}),
+
+ #"Expandir Dados DRE" = Table.ExpandTableColumn(#"Manter Arquivo e Conteúdo", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+
+ #"Promover Cabeçalhos" = Table.PromoteHeaders(#"Expandir Dados DRE", [PromoteAllScalars=true]),
+
+ #"Filtrar WEG" = Table.SelectRows(#"Promover Cabeçalhos", each ([DENOM_CIA] = "WEG S.A.")),
+
+ #"Renomear SourceFile" = Table.RenameColumns(#"Filtrar WEG",{{"dfp_cia_aberta_DRE_con_2022.csv", "SourceFile"}}),
+
+ #"Definir Tipos Exceto Valor" = Table.TransformColumnTypes(#"Renomear SourceFile",{{"SourceFile", type text}, {"CNPJ_CIA", type text}, {"DT_REFER", type date}, {"VERSAO", Int64.Type}, {"DENOM_CIA", type text}, {"CD_CVM", type text}, {"GRUPO_DFP", type text}, {"MOEDA", type text}, {"ESCALA_MOEDA", type text}, {"ORDEM_EXERC", type text}, {"DT_INI_EXERC", type date}, {"DT_FIM_EXERC", type date}, {"CD_CONTA", type text}, {"DS_CONTA", type text}, {"ST_CONTA_FIXA", type text}}),
+
+ #"Manter Exercício Atual" = Table.SelectRows(#"Definir Tipos Exceto Valor", each ([ORDEM_EXERC] = "ÚLTIMO")),
+
+ #"Converter VL_CONTA en-US" = Table.TransformColumnTypes(#"Manter Exercício Atual", {{"VL_CONTA", type number}}, "en-US")
+
+in
+
+ #"Converter VL_CONTA en-US"

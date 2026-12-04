@@ -1,0 +1,101 @@
+﻿let
+
+ DataInicial = Date.StartOfYear(List.Min(FactDRE_Staging[DT_FIM_EXERC])),
+
+ DataFinal = Date.EndOfYear(List.Max(FactDRE_Staging[DT_FIM_EXERC])),
+
+ QuantidadeDias = Duration.Days(DataFinal - DataInicial) + 1,
+
+ ListaDatas = List.Dates(
+
+ DataInicial,
+
+ QuantidadeDias,
+
+ #duration(1, 0, 0, 0)
+
+ ),
+
+ ConverterEmTabela = Table.FromList(
+
+ ListaDatas,
+
+ Splitter.SplitByNothing(),
+
+ {"Data"}
+
+ ),
+
+ DefinirTipoData = Table.TransformColumnTypes(
+
+ ConverterEmTabela,
+
+ {{"Data", type date}}
+
+ ),
+
+ AdicionarAno = Table.AddColumn(
+
+ DefinirTipoData,
+
+ "Ano",
+
+ each Date.Year([Data]),
+
+ Int64.Type
+
+ ),
+
+ AdicionarMesNumero = Table.AddColumn(
+
+ AdicionarAno,
+
+ "MesNumero",
+
+ each Date.Month([Data]),
+
+ Int64.Type
+
+ ),
+
+ AdicionarMes = Table.AddColumn(
+
+ AdicionarMesNumero,
+
+ "Mes",
+
+ each Date.MonthName([Data], "pt-BR"),
+
+ type text
+
+ ),
+
+ AdicionarTrimestre = Table.AddColumn(
+
+ AdicionarMes,
+
+ "Trimestre",
+
+ each "T" & Text.From(Date.QuarterOfYear([Data])),
+
+ type text
+
+ ),
+
+ AdicionarAnoMes = Table.AddColumn(
+
+ AdicionarTrimestre,
+
+ "AnoMes",
+
+ each Date.ToText([Data], "yyyy-MM"),
+
+ type text
+
+ ),
+
+ #"Linhas Classificadas" = Table.Sort(AdicionarAnoMes,{{"Data", Order.Ascending}})
+
+in
+
+ #"Linhas Classificadas"

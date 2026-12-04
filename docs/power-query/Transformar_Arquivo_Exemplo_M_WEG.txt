@@ -1,0 +1,9 @@
+let
+
+ Fonte = Csv.Document(Parâmetro1,[Delimiter=";", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+
+ #"Alterar Tipo" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type text}})
+
+in
+
+ #"Alterar Tipo"

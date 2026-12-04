@@ -1,0 +1,73 @@
+﻿let
+
+ Fonte = FactDRE_Staging,
+
+ #"Manter Código e Descrição" = Table.SelectColumns(Fonte,{"CD_CONTA", "DS_CONTA"}),
+
+ #"Manter Contas Distintas" = Table.Distinct(#"Manter Código e Descrição"),
+
+ #"Manter Base Completa" = #"Manter Contas Distintas",
+
+ #"Padronizar Descrição da Conta" = Table.AddColumn(
+
+ #"Manter Base Completa",
+
+ "DS_CONTA_PADRONIZADA",
+
+ each
+
+ if [CD_CONTA] = "3.04.01.01"
+
+ then "(Provisão) reversão ao valor recuperável de clientes"
+
+ else [DS_CONTA],
+
+ type text
+
+),
+
+ #"Remover Descrição Original" = Table.RemoveColumns(#"Padronizar Descrição da Conta",{"DS_CONTA"}),
+
+ #"Renomear Descrição Padronizada" = Table.RenameColumns(#"Remover Descrição Original",{{"DS_CONTA_PADRONIZADA", "DS_CONTA"}}),
+
+ #"Garantir Unicidade das Contas" = Table.Distinct(#"Renomear Descrição Padronizada"),
+
+ #"Definir NivelConta" = Table.AddColumn(#"Garantir Unicidade das Contas", "NivelConta", each List.Count(Text.Split([CD_CONTA], "."))),
+
+ #"Definir Tipo NivelConta" = Table.TransformColumnTypes(#"Definir NivelConta",{{"NivelConta", Int64.Type}}),
+
+ #"Manter Todas as Contas" = Table.SelectRows(#"Definir Tipo NivelConta", each true),
+
+ #"Identificar Linhas Principais" = Table.AddColumn(#"Manter Todas as Contas", "EhLinhaPrincipal", each [NivelConta] = 2),
+
+ #"Definir Ordem da DRE" = Table.AddColumn(#"Identificar Linhas Principais", "OrdemDRE", each if [CD_CONTA] = "3.01" then 1
+
+else if [CD_CONTA] = "3.02" then 2
+
+else if [CD_CONTA] = "3.03" then 3
+
+else if [CD_CONTA] = "3.04" then 4
+
+else if [CD_CONTA] = "3.05" then 5
+
+else if [CD_CONTA] = "3.06" then 6
+
+else if [CD_CONTA] = "3.07" then 7
+
+else if [CD_CONTA] = "3.08" then 8
+
+else if [CD_CONTA] = "3.09" then 9
+
+else if [CD_CONTA] = "3.10" then 10
+
+else if [CD_CONTA] = "3.11" then 11
+
+else if [CD_CONTA] = "3.99" then 99
+
+else null),
+
+ #"Definir Tipo OrdemDRE" = Table.TransformColumnTypes(#"Definir Ordem da DRE",{{"OrdemDRE", Int64.Type}, {"EhLinhaPrincipal", type logical}})
+
+in
+
+ #"Definir Tipo OrdemDRE"

@@ -1,0 +1,3 @@
+Arquivo Power BI
+
+Inclua o PBIX principal nesta pasta somente se a publicação for apropriada quanto a tamanho, licença, dados públicos e privacidade.
