@@ -32,6 +32,13 @@ A principal contribuição do projeto é demonstrar um **processo completo de Bu
 8. [Documentação e reprodução](#documentação-e-reprodução)
 9. [Limitações e responsabilidade](#limitações-e-responsabilidade)
 
+## 🌐 Dashboard Interativo
+
+Acesse o relatório interativo da DRE WEG,
+desenvolvido no Microsoft Power BI.
+
+🔗 [Visualizar Dashboard no Power BI](COLE_AQUI_SEU_LINK)
+
 ## Problema e perguntas de negócio
 
 Demonstrações financeiras públicas são ricas em informação, mas sua estrutura original exige tratamento, padronização e contextualização para facilitar a análise. O projeto busca responder:
