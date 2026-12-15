@@ -37,7 +37,7 @@ A principal contribuição do projeto é demonstrar um **processo completo de Bu
 Acesse o relatório interativo da DRE WEG,
 desenvolvido no Microsoft Power BI.
 
-🔗 [Visualizar Dashboard no Power BI](COLE_AQUI_SEU_LINK)
+🔗 [Visualizar Dashboard no Power BI](https://app.powerbi.com/view?r=eyJrIjoiMGQwYTkyN2YtNmU5ZS00YjNlLTljMWItMmI2MTg0ZjBiNDEzIiwidCI6ImE0OTMxMGQ2LTIxNGUtNGJiNy04OTgzLWEwOWY0NTRlYzc4NSJ9)
 
 ## Problema e perguntas de negócio
 
